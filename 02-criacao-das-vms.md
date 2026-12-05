@@ -20,7 +20,7 @@ C:\
             ├── original\
             │   └── ubuntu-22.04.5-live-server-amd64.iso
             └── NomeDoAluno\
-                └── g4-pc1-vm1\
+                └── g4-pcX-vmY\
 ```
 
 A pasta `original` foi utilizada para armazenar a imagem ISO do sistema operacional, enquanto a pasta `NomeDoAluno` foi destinada aos arquivos das máquinas virtuais.
@@ -39,7 +39,7 @@ As configurações utilizadas foram:
 
 | Campo | Configuração |
 |---|---|
-| VM Name | `g4-pc1-vm1` |
+| VM Name | `g4-pcX-vmY` |
 | VM Folder | `C:\2026.2\BSI\VM\NomeDoAluno\` |
 | ISO Image | `ubuntu-22.04.5-live-server-amd64.iso` |
 | OS | Linux |
@@ -110,7 +110,7 @@ Também mantivemos desmarcada a opção de dividir o disco em partes de 2 GB.
 
 Após configurar as quatro seções do assistente, revisamos as informações definidas para a máquina virtual.
 
-Confirmamos o nome `g4-pc1-vm1`, a imagem ISO do Ubuntu Server 22.04.5 LTS, a memória RAM de 1536 MB, o processador único e o disco virtual VDI de 32 GB.
+Confirmamos o nome da VM, a imagem ISO do Ubuntu Server 22.04.5 LTS, a memória RAM de 1536 MB, o processador único e o disco virtual VDI de 32 GB.
 
 Em seguida, selecionamos **Finalizar** para concluir a criação da máquina virtual.
 
@@ -199,12 +199,12 @@ Em **Profile configuration**, preenchemos os dados do administrador e identifica
 | Campo | Configuração |
 |---|---|
 | Your name | `Administrador` |
-| Your servers name | nome do servidor (g2-pc2-vm1)|
+| Your servers name | nome do servidor (nome da respectiva VM)|
 | Pick a username | `administrador` |
 | Choose a password | adminifal |
 | Confirm your password | adminifal |
 
-Confirmamos o perfil em **Done**. A captura mostra o preenchimento na VM `g4-pc2-vm1`. Para a VM criada na seção anterior, o hostname correspondente é `g4-pc1-vm1`.
+Confirmamos o perfil em **Done**. A captura mostra o preenchimento na VM. Para a VM criada na seção anterior, o hostname correspondente é `g4-pc1-vm1`.
 
 ![Perfil do administrador preenchido na VM g4-pc2-vm1](<imagens/Install do Ubuntu Server - 14.jpeg>)
 
@@ -264,11 +264,45 @@ Na linha `Mem:`, consultamos a coluna `total` para ver a memória reconhecida pe
 
 ## 5. Clonagem da máquina virtual
 
-*Clonagem da primeira VM, criação da `g4-pc1-vm2` e geração de novos endereços MAC.*
+Após a instalação e a configuração inicial do Ubuntu Server, realizamos a clonagem das VMs, evitando a necessidade de realizar uma nova instalação do sistema operacional.
+
+Na interface principal do VirtualBox, foi selecionada a
+máquina virtual e, em seguida, a opção **Clonar**.
+
+![Clonagem](imagens/opcao-de-clonar.png)
+
+### 5.2. Configurações da clonagem
+
+Foram utilizadas as seguintes configurações:
+
+| Parâmetro | Configuração |
+|---|---|
+| Nome | Nome da respectiva VM, conforme o planejamento do grupo |
+| Caminho | Diretório de armazenamento das máquinas virtuais |
+| Clone Type | Clone completo |
+| Snapshots | Current Machine State (Estado atual da máquina) |
+| Política de Endereço MAC | Gerar novos endereços MAC para todas as placas de rede |
+| Manter Nomes dos Discos | Desmarcado |
+| Manter UUIDs do Hardware | Desmarcado |
+
+![Configurações da clonagem](imagens/configuracao-clonagem.png)
+
+A opção **Clone completo** foi escolhida para garantir que
+a máquina clonada possua seu próprio disco virtual, sem
+dependência da máquina original.
+
+A geração de novos endereços MAC garante que as interfaces
+de rede das máquinas virtuais possuam identificadores
+distintos, evitando conflitos na rede.
 
 ## 6. Registro das máquinas virtuais do grupo
 
-*Evidências das oito máquinas virtuais criadas pelos integrantes do Grupo 4.*
+| Computador | Máquina virtual 1 | Máquina virtual 2 |
+|---|---|---|
+| PC1 | ![g4-pc1-vm1](imagens/g4-pc1-vm1.png) | ![g4-pc1-vm2](imagens/g4-pc1-vm2.png) |
+| PC2 | ![g4-pc2-vm1](imagens/g4-pc2-vm1.png) | ![g4-pc2-vm2](imagens/g4-pc2-vm2.png) |
+| PC3 | ![g4-pc3-vm1](imagens/g4-pc3-vm1.png) | ![g4-pc3-vm2](imagens/g4-pc3-vm2.png) |
+| PC4 | ![g4-pc4-vm1](imagens/g4-pc4-vm1.png) | ![g4-pc4-vm2](imagens/g4-pc4-vm2.png) |
 
 ## 7. Próxima etapa
 
