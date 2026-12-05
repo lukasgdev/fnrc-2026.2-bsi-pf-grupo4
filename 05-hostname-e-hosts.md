@@ -20,3 +20,8 @@ Com ele aberto devemos apagar as linhas que não contém o FQDN e adicionar um c
 <img width="802" height="599" alt="image" src="https://github.com/user-attachments/assets/ce5b6a09-63cb-4c3d-b419-aa67b8a877c7" />
 
 Com isso alterado, salvamos o arquivo com Ctrl + O e saimos do nano com Ctrl + X
+
+Podemos conferir as alterações com o comando getent hosts, que deve mostrar a mesma listagem presente em /etc/hosts
+
+<img width="528" height="148" alt="image" src="https://github.com/user-attachments/assets/5d2d3daf-b724-4128-97e1-d5bd1a5b845f" />
+
