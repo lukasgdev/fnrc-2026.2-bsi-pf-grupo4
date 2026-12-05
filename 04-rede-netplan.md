@@ -4,23 +4,7 @@
  
 Por padrão, o VirtualBox cria as máquinas virtuais com o adaptador de rede em modo **NAT**. Nesse modo, a VM fica isolada atrás de um roteador virtual interno, com o IP privado `10.0.2.15`, e não pode ser acessada diretamente pelas outras máquinas do laboratório. Para que as VMs do Grupo 4 participem da rede física do IFAL, trocamos o adaptador para o modo **Placa em Ponte (Bridged Adapter)** e configuramos um **endereço IP estático** com o **Netplan**, o gerenciador de rede do Ubuntu Server.
  
-Todas as VMs usam a interface `enp0s3`, com os parâmetros de rede do laboratório (`172.20.20.0/22`).
- 
-| Parâmetro | Valor |
-| :--- | :--- |
-| Máquina virtual | `g4-pc4-vm1` |
-| Interface | `enp0s3` |
-| Modo do adaptador | Placa em Ponte (Bridged Adapter) |
-| Placa física do host | Realtek PCIe GbE Family Controller |
-| Endereço IP | `172.20.23.1/22` |
-| Máscara de sub-rede | `255.255.252.0` |
-| Gateway padrão | `172.20.20.1` |
-| Servidores DNS | `172.20.20.1`, `1.1.1.1`, `8.8.8.8` |
-| Arquivo do Netplan | `/etc/netplan/50-cloud-init.yaml` |
- 
-> **Atenção:** a faixa `172.20.20.0/22` só existe na rede do laboratório. Fora dela, a VM não alcança o gateway, e os testes de IP livre e de conectividade dão resultados falsos.
- 
----
+
  
 ## 2. Adaptador de rede em modo ponte no VirtualBox
  
