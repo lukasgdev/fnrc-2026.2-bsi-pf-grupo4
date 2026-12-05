@@ -57,15 +57,16 @@ Abrimos o arquivo `50-cloud-init.yaml` no editor `nano`, com privilégios de adm
 ```bash
 sudo nano /etc/netplan/50-cloud-init.yaml
 ```
- 
-
-```
- 
-**Evidência (`g4-pc4-vm1` — arquivo editado com IP estático):**
- 
-![Arquivo 50-cloud-init.yaml com configuração estática na g4-pc4-vm1](imagens/g4-pc4-vm1_netplan-depois.png)
- 
-Após salvar (`Ctrl + O`, `Enter`) e sair (`Ctrl + X`), conferimos o conteúdo do arquivo e aplicamos a nova configuração com o `netplan apply`.
+ Então devemos alterar o IP referente a cada máquina 
+ VM	PC	Hostname	Interface / modo	IP / máscara	FQDN
+VM1	PC1	g4-pc1-vm1	enp0s3 · Bridge	192.168.26.65/28	g4-pc1-vm1.grupo4.bsi-26-2.maceio.lab
+VM2	PC1	g4-pc1-vm2	enp0s3 · Bridge	192.168.26.66/28	g4-pc1-vm2.grupo4.bsi-26-2.maceio.lab
+VM3	PC2	g4-pc2-vm1	enp0s3 · Bridge	192.168.26.67/28	g4-pc2-vm1.grupo4.bsi-26-2.maceio.lab
+VM4	PC2	g4-pc2-vm2	enp0s3 · Bridge	192.168.26.68/28	g4-pc2-vm2.grupo4.bsi-26-2.maceio.lab
+VM5	PC3	g4-pc3-vm1	enp0s3 · Bridge	192.168.26.69/28	g4-pc3-vm1.grupo4.bsi-26-2.maceio.lab
+VM6	PC3	g4-pc3-vm2	enp0s3 · Bridge	192.168.26.70/28	g4-pc3-vm2.grupo4.bsi-26-2.maceio.lab
+VM7	PC4	g4-pc4-vm1	enp0s3 · Bridge	192.168.26.71/28	g4-pc4-vm1.grupo4.bsi-26-2.maceio.lab
+VM8	PC4	g4-pc4-vm2	enp0s3 · Bridge	192.168.26.72/28	g4-pc4-vm2.grupo4.bsi-26-2.maceio.lab
  
 **Comandos executados:**
  
