@@ -48,9 +48,9 @@ cat /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
  
 ---
  
-## 5. Configuração do IP estático
+## 4. Configuração do IP
  
-Abrimos o arquivo `50-cloud-init.yaml` no editor `nano`, com privilégios de administrador. A configuração original definia apenas `dhcp4: true`, ou seja, a interface `enp0s3` recebia IP automaticamente.
+Abrimos o arquivo `50-cloud-init.yaml` no editor `nano`, com privilégios de administrador.
  
 **Comando executado:**
  
@@ -58,29 +58,7 @@ Abrimos o arquivo `50-cloud-init.yaml` no editor `nano`, com privilégios de adm
 sudo nano /etc/netplan/50-cloud-init.yaml
 ```
  
-**Evidência (`g4-pc4-vm1` — arquivo original, com DHCP):**
- 
-![Arquivo 50-cloud-init.yaml original na g4-pc4-vm1](imagens/g4-pc4-vm1_netplan-antes.png)
- 
-Apagamos o conteúdo original e escrevemos a configuração estática. Nela, `dhcp4: false` desativa o DHCP, `addresses` define o IP e a máscara em notação CIDR (`/22`), `routes` define o gateway padrão (`to: default`), e `nameservers` lista os servidores DNS. Como o YAML depende da indentação, usamos **2 espaços por nível**, sem `Tab`:
- 
-```yaml
-network:
-  version: 2
-  renderer: networkd
-  ethernets:
-    enp0s3:
-      dhcp4: false
-      addresses:
-        - 172.20.23.1/22
-      routes:
-        - to: default
-          via: 172.20.20.1
-      nameservers:
-        addresses:
-          - 172.20.20.1
-          - 1.1.1.1
-          - 8.8.8.8
+
 ```
  
 **Evidência (`g4-pc4-vm1` — arquivo editado com IP estático):**
