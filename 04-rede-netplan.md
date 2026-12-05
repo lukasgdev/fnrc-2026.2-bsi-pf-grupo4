@@ -21,28 +21,10 @@ Antes de mexer na configuração do Ubuntu, alteramos a placa de rede virtual no
  
 ![Adaptador de rede em modo ponte na g4-pc4-vm1](imagens/g4-pc4-vm1_virtualbox-bridge.png)
  
----
- 
-## 3. Verificação de endereço IP livre
- 
-A rede do laboratório (`172.20.20.0/22`) vai de `172.20.20.1` até `172.20.23.254`. Para não entrar em conflito com outros equipamentos, usamos a faixa a partir de `172.20.23.1`. Antes de configurar o endereço na VM, verificamos pelo **PowerShell do Windows (host)** se ele já estava em uso, com um `ping`.
- 
-**Comando executado:**
- 
-```powershell
-ping 172.20.23.1
-```
- 
-> **Comportamento durante a execução:** quando nenhuma máquina usa o endereço, o Windows mostra `Request timed out` nas 4 tentativas e termina com `Lost = 4 (100% loss)`, ou seja, o IP está livre. Se houver resposta (`Reply from 172.20.23.1...`), o endereço já está ocupado, e o teste deve ser repetido com o próximo (`172.20.23.2`, `172.20.23.3`…).
- 
-**Evidência (PC4 — teste de disponibilidade do IP `172.20.23.1`):**
- 
-<!-- PENDENTE (laboratório): print do PowerShell do PC4 com `ping 172.20.23.1` mostrando os 4 "Request timed out" e "Lost = 4 (100% loss)". -->
-![Teste de IP livre a partir do PC4](imagens/g4-pc4_ping-ip-livre.png)
  
 ---
  
-## 4. Preparação do Netplan
+## 3. Preparação do Netplan
  
 O Netplan lê a configuração de rede a partir de arquivos YAML na pasta `/etc/netplan/`. Listando essa pasta, identificamos que o instalador do Ubuntu Server havia criado o arquivo **`50-cloud-init.yaml`**.
  
