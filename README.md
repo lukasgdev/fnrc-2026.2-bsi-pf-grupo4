@@ -1,8 +1,8 @@
 # Projeto FNRC 2026.2 — BSI | Grupo 4
 
-Repositório destinado à documentação das atividades práticas da disciplina de **Fundamentos de Redes de Computadores (FNRC)**, do curso de **Bacharelado em Sistemas de Informação (BSI)**, semestre **2026.2**.
+Este Repositório é destinado à documentação do projeto final do grupo 4 para a disciplina de **Fundamentos de Redes de Computadores (FNRC)**, do curso de **Bacharelado em Sistemas de Informação (BSI)**, semestre **2026.2**. Desenvolvido com base no [repositório original do professor Alaelson](https://github.com/alaelson/fnrc_bsi_2026.2)
 
-O projeto envolve a criação, configuração e validação de máquinas virtuais utilizando Ubuntu Server, com foco em configuração de redes, endereçamento IP, gerenciamento de usuários e comunicação entre máquinas.
+O projeto consiste na implementação e validação de oito máquinas virtuais com Ubuntu Server. A documentação detalha a topologia de rede, a atribuição de endereços IP estáticos via Netplan, o gerenciamento de usuários, a resolução de nomes com /etc/hosts, testes comprovando a comunicação entre as VMs e o acesso remoto por SSH.
 
 ## 👥 Integrantes
 
