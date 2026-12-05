@@ -58,96 +58,18 @@ Abrimos o arquivo `50-cloud-init.yaml` no editor `nano`, com privilégios de adm
 sudo nano /etc/netplan/50-cloud-init.yaml
 ```
  Então devemos alterar o IP referente a cada máquina 
- VM	PC	Hostname	Interface / modo	IP / máscara	FQDN
-VM1	PC1	g4-pc1-vm1	enp0s3 · Bridge	192.168.26.65/28	g4-pc1-vm1.grupo4.bsi-26-2.maceio.lab
-VM2	PC1	g4-pc1-vm2	enp0s3 · Bridge	192.168.26.66/28	g4-pc1-vm2.grupo4.bsi-26-2.maceio.lab
-VM3	PC2	g4-pc2-vm1	enp0s3 · Bridge	192.168.26.67/28	g4-pc2-vm1.grupo4.bsi-26-2.maceio.lab
-VM4	PC2	g4-pc2-vm2	enp0s3 · Bridge	192.168.26.68/28	g4-pc2-vm2.grupo4.bsi-26-2.maceio.lab
-VM5	PC3	g4-pc3-vm1	enp0s3 · Bridge	192.168.26.69/28	g4-pc3-vm1.grupo4.bsi-26-2.maceio.lab
-VM6	PC3	g4-pc3-vm2	enp0s3 · Bridge	192.168.26.70/28	g4-pc3-vm2.grupo4.bsi-26-2.maceio.lab
-VM7	PC4	g4-pc4-vm1	enp0s3 · Bridge	192.168.26.71/28	g4-pc4-vm1.grupo4.bsi-26-2.maceio.lab
-VM8	PC4	g4-pc4-vm2	enp0s3 · Bridge	192.168.26.72/28	g4-pc4-vm2.grupo4.bsi-26-2.maceio.lab
+ Usando o Computador 4 e a VM 1 dele como exemplo, colocamos o seguinte IP no arquivo:
+ <img width="799" height="601" alt="image" src="https://github.com/user-attachments/assets/2c3da417-7c74-40dd-bf97-17246dad92ae" />
+ Então salvamos o arquivo com Ctrl + O e fechamos o nano com Ctrl + X
+
+ Após essa alteração as novas configurações devem ser aplicadas, fazemos isso com:
  
-**Comandos executados:**
  
 ```bash
-sudo cat /etc/netplan/50-cloud-init.yaml
 sudo netplan apply
+ip route #para checar se a cofiguração foi aplicada
 ```
- 
-> **Comportamento durante a execução:** o `netplan apply` exibiu o aviso `WARNING:root:Cannot call Open vSwitch: ovsdb-server.service is not running.`. Esse aviso pode ser ignorado: o Netplan tenta consultar o Open vSwitch (um switch virtual que esta rede não usa) mesmo quando ele não está instalado. A configuração foi aplicada normalmente.
- 
-**Evidência (`g4-pc4-vm1` — conferência e aplicação da configuração):**
- 
-![Conferência do arquivo e netplan apply na g4-pc4-vm1](imagens/g4-pc4-vm1_netplan-apply.png)
- 
----
- 
-## 6. Verificação do endereço e das rotas
- 
-Para confirmar que a configuração foi aplicada, consultamos a interface com o `ip addr show` e a tabela de rotas com o `ip route`.
- 
-**Comandos executados:**
- 
-```bash
-ip addr show enp0s3
-ip route
-```
- 
-> **Comportamento durante a execução:** a interface `enp0s3` aparece com estado `UP` e endereço `inet 172.20.23.1/22`, e a rota padrão aparece como `default via 172.20.20.1 dev enp0s3 proto static`. O MAC mostrado em `link/ether` (`08:00:27:f3:51:80`) é o mesmo configurado no VirtualBox, o que confirma que a interface configurada é a placa em ponte.
- 
-**Evidência (`g4-pc4-vm1` — endereço IP e rotas aplicados):**
- 
-![Endereço IP e rotas da g4-pc4-vm1](imagens/g4-pc4-vm1_ip-addr-route.png)
- 
----
- 
-## 7. Testes de conectividade
- 
-Com a VM configurada, fizemos testes nos dois sentidos entre o host (Windows) e a VM, e testes de saída para a internet com o `traceroute`. O `traceroute` mostra cada roteador (*salto*) pelo caminho até o destino.
- 
-### 7.1 Ping do host para a VM
- 
-O mesmo `ping` da Seção 3 foi repetido no PowerShell do PC4. Agora a VM ocupa o endereço e deve responder.
- 
-**Comando executado:**
- 
-```powershell
-ping 172.20.23.1
-```
- 
-**Evidência (PC4 — ping do host para a `g4-pc4-vm1`):**
- 
-<!-- PENDENTE (laboratório): print do PowerShell com `ping 172.20.23.1` respondendo, 0% de perda. -->
-![Ping do PC4 para a g4-pc4-vm1](imagens/g4-pc4_ping-host-vm.png)
- 
-### 7.2 Ping da VM para o host
- 
-Primeiro, consultamos o IP do PC4 com o `ipconfig` (campo *IPv4 Address* do adaptador Ethernet). Depois, fizemos o `ping` a partir da VM. A opção `-c 4` limita o teste a 4 pacotes, igual ao comportamento padrão do Windows.
- 
-**Comandos executados:**
- 
-```powershell
-ipconfig
-```
- 
-```bash
-ping -c 4 <IP_do_PC4>
-```
- 
-> **Observação:** o firewall do Windows bloqueia o ping de entrada por padrão. Se a VM não receber respostas, a regra de ICMP precisa ser liberada no host.
- 
-**Evidência (PC4 — endereço IP do host):**
- 
-<!-- PENDENTE (laboratório): print do ipconfig destacando o IPv4 do adaptador Ethernet, na faixa 172.20.20.x a 172.20.23.x. -->
-![ipconfig do PC4](imagens/g4-pc4_ipconfig.png)
- 
-**Evidência (`g4-pc4-vm1` — ping da VM para o host):**
- 
-<!-- PENDENTE (laboratório): print da VM com `ping -c 4 <IP_do_PC4>`, 0% packet loss. -->
-![Ping da g4-pc4-vm1 para o PC4](imagens/g4-pc4-vm1_ping-vm-host.png)
- 
- 
+
 ---
  
 [Voltar para criação dos usuários](03-usuarios.md)
