@@ -57,8 +57,10 @@ Abrimos o arquivo `50-cloud-init.yaml` no editor `nano`, com privilégios de adm
 ```bash
 sudo nano /etc/netplan/50-cloud-init.yaml
 ```
- Então devemos alterar o IP referente a cada máquina 
+ Então devemos alterar o IP referente a cada máquina. 
+ 
  Usando o Computador 4 e a VM 1 dele como exemplo, colocamos o seguinte IP no arquivo:
+ 192.168.26.71/28
  
  <img width="799" height="601" alt="image" src="https://github.com/user-attachments/assets/2c3da417-7c74-40dd-bf97-17246dad92ae" />
  
