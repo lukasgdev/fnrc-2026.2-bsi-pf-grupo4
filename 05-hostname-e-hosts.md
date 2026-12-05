@@ -25,3 +25,5 @@ Podemos conferir as alterações com o comando getent hosts, que deve mostrar a 
 
 <img width="528" height="148" alt="image" src="https://github.com/user-attachments/assets/5d2d3daf-b724-4128-97e1-d5bd1a5b845f" />
 
+
+[Voltar para configuração do netplan e Ip estático](04-rede-netplan.md)
