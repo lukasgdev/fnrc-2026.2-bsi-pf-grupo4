@@ -16,7 +16,6 @@ Antes de mexer na configuração do Ubuntu, alteramos a placa de rede virtual no
 * **Attached to:** `Bridged Adapter` (Placa em Ponte)
 * **Name:** `Realtek PCIe GbE Family Controller` (placa física do PC4 ligada ao cabo de rede)
 * **Virtual Cable Connected:** marcado
-> **Observação:** como as VMs do grupo foram clonadas, conferimos se cada uma tem um **MAC Address** diferente (na `g4-pc4-vm1`: `080027F35180`). No modo ponte, todas as VMs ficam na mesma rede física, e um MAC repetido causa falhas de comunicação.
  
 **Evidência (`g4-pc4-vm1` — adaptador 1 em modo Bridged Adapter):**
  
