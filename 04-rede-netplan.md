@@ -80,3 +80,5 @@ Com isso as VMs estão em Modo Bridged (Placa em Ponte) e com seus IPs estático
 ---
  
 [Voltar para criação dos usuários](03-usuarios.md)
+
+[Avançar para configuração de hostname e hosts](05-hostname-e-hosts.md)
