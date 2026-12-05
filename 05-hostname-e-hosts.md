@@ -1,1 +1,22 @@
-# hostname e hosts
+# Hostname e /etc/hosts
+
+Aqui devemos cofigurar o Hostname de cada VM através do comando:
+sudo hostnamectl set-hostname seuhostname aqui
+
+Será usado como exemplo o Computador 4 e sua VM 1.
+
+Após a configuração do Hostname podemos conferir se foi aplicado usando o comando hostname
+
+<img width="768" height="48" alt="image" src="https://github.com/user-attachments/assets/259998e4-a162-45ac-8a33-18f3e6deef89" />
+
+Após essa configuração, devemos configurar nosso /etc/hosts
+
+Primeiro abriremos o arquivo com sudo nano /etc/hosts
+
+<img width="800" height="603" alt="image" src="https://github.com/user-attachments/assets/29383f1b-c5bd-4ac7-beb4-c7f072855589" />
+
+Com ele aberto devemos apagar as linhas que não contém o FQDN e adicionar um comentário sobre as informações do grupo
+
+<img width="802" height="599" alt="image" src="https://github.com/user-attachments/assets/ce5b6a09-63cb-4c3d-b419-aa67b8a877c7" />
+
+Com isso alterado, salvamos o arquivo com Ctrl + O e saimos do nano com Ctrl + X
