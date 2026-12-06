@@ -7,7 +7,7 @@ Aqui devemos cofigurar o Hostname de cada VM através do comando:
 **Comando executado:**
 
 ```bash
-sudo hostnamectl set-hostname seuhostname aqui
+sudo hostnamectl set-hostname g4-pcX-vmY.grupo4.bsi-26-2.maceio.lab aqui
 ```
 
 Será usado como exemplo o Computador 4 e sua VM 1.
